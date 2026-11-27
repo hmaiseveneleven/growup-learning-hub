@@ -1,0 +1,17 @@
+{
+  "name": "growup-learning-hub",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GrowUp Learning Hub \u2014 Vietnamese learning prototype",
+  "scripts": {
+    "start": "node server.cjs",
+    "check": "node --check app.js && node --check server.cjs && node --check isp.cjs && node --check isp-ui.js && node --check isp-experience.js && node --check answers.cjs && node --check isp-demo.cjs && node --check auth.cjs && node --check seed-isp.cjs",
+    "test": "node test-isp.cjs && node test-school.cjs && node test-ui.cjs && node test-auth-form.cjs",
+    "seed:isp": "node seed-isp.cjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
