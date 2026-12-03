@@ -1,0 +1,4 @@
+// Explicit public files: never serve arbitrary source or runtime data.
+const files=new Set(['index.html','src/pages/app.js','src/features/pathways/isp-ui.js','src/features/learning/isp-experience.js','src/features/users/isp-groups-ui.js','src/assets/styles/base.css','src/assets/styles/journey.css','src/assets/images/course-default.svg','src/components/ordering.js','src/features/pathways/journey.js','src/features/notifications/notifications.js','src/features/learning/covers.js','src/utils/format.js']);
+const legacy={'app.js':'src/pages/app.js','isp-ui.js':'src/features/pathways/isp-ui.js','isp-experience.js':'src/features/learning/isp-experience.js','isp-groups-ui.js':'src/features/users/isp-groups-ui.js','style.css':'src/assets/styles/base.css'};
+module.exports={allowed:rel=>files.has(rel.replaceAll('\\','/')),legacy};

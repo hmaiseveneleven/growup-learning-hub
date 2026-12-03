@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),{spawn}=require('node:child_process');
-const isp=require('./isp.cjs');
+const isp=require('./server/services/isp.cjs');
 async function main(){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'growup-isp-')),port=32000+Math.floor(Math.random()*10000),base=`http://127.0.0.1:${port}`;
  const child=spawn(process.execPath,['server.cjs'],{cwd:__dirname,env:{...process.env,PORT:String(port),DATABASE_FILE:path.join(dir,'test.sqlite'),SESSION_SECRET:'isolated-test-secret',MAIL_WEBHOOK_URL:''},stdio:['ignore','pipe','pipe']});

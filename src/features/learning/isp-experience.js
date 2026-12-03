@@ -6,7 +6,25 @@ let authGeneration=0;
 const accountChannel=typeof BroadcastChannel==='function'?new BroadcastChannel('growup-account'):null;
 if(accountChannel)accountChannel.onmessage=e=>{if(e.data?.type==='logout'){clearAccount();authScreen(false)}};
 function clearAccount(){clearTimeout(saveTimer);authGeneration++;authUser=null;training=null;trainingAssignment=null;trainingLesson=null;trainingFeedback='';db=structuredClone(defaults);courseDraft=null;lessonDraft=null;studyResult=null;query='';activeTab='courses';lessonIndex=0;wizardStep=1;wizardOutline=[];wizardSource='';wizardAudience='';closeModal();let t=$('#toast');if(t){t.textContent='';t.classList.remove('show')}}
-initApp=async function(){let generation=++authGeneration;if(route()[0]==='setup'){clearAccount();setupScreen(route()[1]);return}try{const d=await api('/api/data'),t=await api('/api/isp');if(generation!==authGeneration)return;let u=d.user;delete d.user;if(['admin','manager'].includes(u.role))d.users=(await api('/api/admin/users')).users;if(generation!==authGeneration)return;authUser=u;training=t;db={...structuredClone(defaults),...d,attempts:t.attempts||[],submissions:t.submissions||[]};authReady=true;render()}catch(e){if(generation!==authGeneration)return;clearAccount();authReady=true;let b=await api('/api/bootstrap');authScreen(b.firstAdmin)}};
+initApp=async function(){
+ let generation=++authGeneration;
+ if(route()[0]==='setup'){clearAccount();setupScreen(route()[1]);return}
+ try{
+  const d=await api('/api/data'),t=await api('/api/isp');if(generation!==authGeneration)return;
+  let u=d.user;delete d.user;
+  if(['admin','manager'].includes(u.role))d.users=(await api('/api/admin/users')).users;
+  if(generation!==authGeneration)return;
+  authUser=u;training=t;db={...structuredClone(defaults),...d,attempts:t.attempts||[],submissions:t.submissions||[]};authReady=true;
+ }catch(e){
+  if(generation!==authGeneration)return;
+  clearAccount();authReady=true;let b=await api('/api/bootstrap');authScreen(b.firstAdmin);
+  if(e.status!==401){let error=$('#authError');if(error){error.hidden=false;error.textContent='Chưa tải được dữ liệu: '+e.message}}
+  return;
+ }
+ // A page-rendering failure must not silently masquerade as a failed login.
+ if(['login','register'].includes(route()[0]))history.replaceState(null,'',location.pathname+location.search+'#home');
+ render();
+};
 logout=async function(){try{await api('/api/logout',{method:'POST'});accountChannel?.postMessage({type:'logout'});clearAccount();history.replaceState(null,'',location.pathname+location.search+'#login');authScreen(false)}catch(e){toast('Chưa kết thúc được phiên: '+e.message)}};
 refreshTraining=async function(){let uid=authUser?.id,generation=authGeneration;let t=await api('/api/isp');if(generation!==authGeneration||authUser?.id!==uid)return;training=t;db.attempts=t.attempts||[];db.submissions=t.submissions||[];render()};
 window.addEventListener('pageshow',e=>{if(e.persisted){clearAccount();authScreen(false);initApp()}});

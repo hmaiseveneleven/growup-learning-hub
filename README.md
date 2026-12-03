@@ -1,5 +1,15 @@
 # GrowUp Learning Hub
 
+## Bản cập nhật trải nghiệm học và cấu trúc source
+
+Frontend hiện nằm trong `src/`, backend trong `server/`; giữ JavaScript thuần, Node.js và SQLite. Đã bổ sung câu sắp xếp bằng kéo thả/nút lên xuống, ảnh bìa, giới thiệu từng khóa, hành trình nhiều khóa, thông báo đã đọc và popup danh hiệu từ sự kiện thật. Xem [báo cáo và hướng dẫn kiểm tra](docs/LEARNING-EXPERIENCE.md).
+
+Chạy ứng dụng hiện có: `npm.cmd start`. Chạy demo **tách riêng dữ liệu thật**: `npm.cmd run demo`, mở http://localhost:3001. Tài khoản demo, cách thử và giới hạn QA được ghi trong báo cáo. `npm.cmd run check` và `npm.cmd test` kiểm tra cả source sau khi di chuyển. Các phần tài liệu prototype bên dưới là thông tin lịch sử; cấu trúc và hành vi hiện hành xem báo cáo mới.
+
+## Giao lộ trình theo nhóm và theo dõi tiến độ
+
+Admin mở **Đào tạo nội bộ ISP → Giao lộ trình theo nhóm nhân sự** để chọn lộ trình, hạn chung và các nhóm lọc VÀ/HOẶC, xem trước rồi xác nhận giao. Mở **Báo cáo học tập** để tìm kiếm, lọc và xem chi tiết học viên. Xem [hướng dẫn và kết quả kiểm thử](docs/ISP-GROUPS.md).
+
 Đã bổ sung đào tạo nội bộ ISP trên backend hiện có. Xem [hướng dẫn và bàn giao ISP](docs/ISP-HANDOVER.md) để chạy, phân bổ lộ trình, cấu hình SQLite/email và kiểm tra. Yêu cầu Node.js 22.13+; `npm test` chạy kiểm tra backend và template.
 
 ﻿## Mẫu ISP 18 bài

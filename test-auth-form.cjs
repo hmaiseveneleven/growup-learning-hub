@@ -6,7 +6,7 @@ for(const id of ['#loginTab','#registerTab','#authSubmit'])nodes[id]=node();
 nodes['#nameField']={hidden:false,insertAdjacentHTML(){nodes['#trainingProfileFields']={hidden:true,querySelectorAll(){return inputs}}}};
 nodes['#app']={set innerHTML(value){this.markup=value;delete nodes['#trainingProfileFields']}};
 const c=vm.createContext({console,structuredClone,Date,setTimeout,clearTimeout,window:{addEventListener(){}},document:{querySelector:s=>nodes[s]||null,querySelectorAll:()=>[]},location:{hash:'#login'}});
-for(const file of ['app.js','isp-ui.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
+for(const file of ['src/pages/app.js','src/features/pathways/isp-ui.js'])vm.runInContext(fs.readFileSync(file,'utf8'),c);
 // Initial login must exclude newly inserted registration inputs from native validation.
 vm.runInContext('authScreen(false)',c);
 assert.equal(nodes['#authForm'].dataset.mode,'login');assert.equal(nodes['#trainingProfileFields'].hidden,true);
